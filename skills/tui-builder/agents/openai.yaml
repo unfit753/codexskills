@@ -1,0 +1,4 @@
+interface:
+  display_name: "TUI Builder"
+  short_description: "Design high-signal terminal UIs"
+  default_prompt: "Use $tui-builder to design, critique, or build a terminal-native, readable, high-signal TUI."

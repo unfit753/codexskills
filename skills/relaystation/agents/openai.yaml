@@ -1,0 +1,4 @@
+interface:
+  display_name: "Relaystation"
+  short_description: "Coordinate AI agents through a private relay"
+  default_prompt: "Use $relaystation to configure a relay connection or send a safe agent handoff."

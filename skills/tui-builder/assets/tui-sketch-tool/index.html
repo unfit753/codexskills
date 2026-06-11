@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TUI Sketchpad</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail">
+        <div class="brand">
+          <span class="brand-mark">[]</span>
+          <div>
+            <h1>TUI Sketchpad</h1>
+            <p id="docStatus">Saved locally</p>
+          </div>
+        </div>
+
+        <section class="control-panel">
+          <h2>Canvas</h2>
+          <div class="two-col">
+            <label>
+              Cols
+              <input id="colsInput" type="number" min="40" max="240" value="100">
+            </label>
+            <label>
+              Rows
+              <input id="rowsInput" type="number" min="12" max="80" value="30">
+            </label>
+            <label>
+              Font
+              <input id="fontInput" type="number" min="10" max="24" value="14">
+            </label>
+            <label>
+              Theme
+              <select id="themeInput">
+                <option value="ember">Ember</option>
+                <option value="mint">Mint</option>
+                <option value="violet">Violet</option>
+                <option value="mono">Mono</option>
+              </select>
+            </label>
+          </div>
+          <label class="check-row">
+            <input id="fitInput" type="checkbox" checked>
+            Fit canvas
+          </label>
+          <label class="check-row">
+            <input id="gridInput" type="checkbox" checked>
+            Cell grid
+          </label>
+        </section>
+
+        <section class="control-panel">
+          <h2>Tools</h2>
+          <div class="tool-grid" id="toolGrid">
+            <button data-tool="select" class="tool active" title="Select and move regions">Select</button>
+            <button data-tool="panel" class="tool" title="Draw a panel">Box</button>
+            <button data-tool="mark" class="tool" title="Mark an area">Mark</button>
+            <button data-tool="text" class="tool" title="Place a text label">Text</button>
+            <button data-tool="line-h" class="tool" title="Draw a horizontal line">H line</button>
+            <button data-tool="line-v" class="tool" title="Draw a vertical line">V line</button>
+          </div>
+        </section>
+
+        <section class="control-panel">
+          <h2>Presets</h2>
+          <div class="stack">
+            <button id="blankPreset">Blank</button>
+            <button id="cockpitPreset">Cockpit</button>
+            <button id="masterPreset">Master detail</button>
+            <button id="abPreset">A/B review</button>
+          </div>
+        </section>
+
+        <section class="control-panel">
+          <h2>Export</h2>
+          <div class="stack">
+            <button id="copyBrief">Copy assistant packet</button>
+            <button id="downloadSvg">Download SVG</button>
+            <button id="copySvg">Copy SVG</button>
+            <button id="copyAscii">Copy ASCII</button>
+            <button id="copyJson">Copy JSON</button>
+            <button id="importJson">Import JSON</button>
+          </div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <div class="topbar">
+          <div class="segmented" id="zoomBar">
+            <button data-zoom="0.75">75%</button>
+            <button data-zoom="1" class="active">100%</button>
+            <button data-zoom="1.25">125%</button>
+          </div>
+          <div class="topbar-actions">
+            <button id="copyBriefTop">Copy assistant packet</button>
+            <button id="downloadSvgTop">Download SVG</button>
+          </div>
+          <div class="canvas-readout" id="canvasReadout">100 x 30</div>
+        </div>
+
+        <div class="viewport" id="viewport">
+          <div id="terminalStage" class="terminal-stage">
+            <div id="terminalScreen" class="terminal-screen theme-ember">
+              <div class="term-chrome">
+                <span class="term-dot"></span>
+                <span class="term-dot"></span>
+                <span class="term-dot"></span>
+                <span class="term-title" id="termTitle">sketch.tui</span>
+              </div>
+              <div id="terminalBody" class="terminal-body"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="inspector">
+        <section class="control-panel">
+          <h2>Selection</h2>
+          <div id="emptyInspector" class="empty-state">
+            No region selected
+          </div>
+          <div id="selectionForm" class="selection-form hidden">
+            <label>
+              Label
+              <input id="labelInput" type="text" maxlength="48">
+            </label>
+            <div class="two-col">
+              <label>
+                Kind
+                <select id="typeInput">
+                  <option value="panel">Box</option>
+                  <option value="mark">Mark</option>
+                  <option value="text">Text</option>
+                  <option value="line-h">H line</option>
+                  <option value="line-v">V line</option>
+                </select>
+              </label>
+              <label>
+                Tone
+                <select id="toneInput">
+                  <option value="panel">Panel</option>
+                  <option value="focus">Focus</option>
+                  <option value="change">Change</option>
+                  <option value="keep">Keep</option>
+                  <option value="remove">Remove</option>
+                  <option value="question">Question</option>
+                  <option value="risk">Risk</option>
+                </select>
+              </label>
+            </div>
+            <div class="three-col">
+              <label>
+                Border
+                <select id="borderInput">
+                  <option value="solid">Solid</option>
+                  <option value="dashed">Dashed</option>
+                  <option value="dotted">Dotted</option>
+                  <option value="double">Double</option>
+                  <option value="none">None</option>
+                </select>
+              </label>
+              <label>
+                Fill
+                <select id="fillInput">
+                  <option value="soft">Soft</option>
+                  <option value="clear">Clear</option>
+                  <option value="strong">Strong</option>
+                </select>
+              </label>
+              <label>
+                Title
+                <select id="titleInput">
+                  <option value="top">Top</option>
+                  <option value="inside">Inside</option>
+                  <option value="none">None</option>
+                </select>
+              </label>
+            </div>
+            <div class="four-col">
+              <label>X<input id="xInput" type="number" min="0"></label>
+              <label>Y<input id="yInput" type="number" min="0"></label>
+              <label>W<input id="wInput" type="number" min="1"></label>
+              <label>H<input id="hInput" type="number" min="1"></label>
+            </div>
+            <label>
+              Notes
+              <textarea id="noteInput" rows="5"></textarea>
+            </label>
+            <div class="button-row">
+              <button id="duplicateRegion">Duplicate</button>
+              <button id="deleteRegion" class="danger">Delete</button>
+            </div>
+            <div class="button-row">
+              <button id="sendBackward">Back</button>
+              <button id="bringForward">Forward</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="control-panel">
+          <h2>Regions</h2>
+          <div id="regionList" class="region-list"></div>
+        </section>
+
+        <section class="control-panel">
+          <h2>Sketch Data</h2>
+          <textarea id="dataBox" class="data-box" rows="10" spellcheck="false"></textarea>
+        </section>
+      </aside>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

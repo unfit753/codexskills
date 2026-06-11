@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compute Station"
+  short_description: "Use a local Ollama compute station safely from Codex."
+  default_prompt: "Use $compute-station to check local model availability and offload safe helper work when appropriate."
