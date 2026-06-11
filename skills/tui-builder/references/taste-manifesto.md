@@ -69,7 +69,7 @@ Control Room:
 
 - Multi-system, alert-aware, command-heavy.
 - Use command mode, filters, scoped views, health summaries.
-- Best for Kubernetes, homelabs, CI fleets, multi-host tools.
+- Best for Kubernetes, lab clusters, CI fleets, multi-host tools.
 
 Ledger:
 

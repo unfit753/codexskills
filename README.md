@@ -1,16 +1,12 @@
 # Codex Skills
 
-Public, sanitized Codex skills.
-
-These skills are general-purpose exports from a private skill catalog. Private environment details, hostnames, local paths, and personal workflows are intentionally excluded.
+General-purpose Codex skills.
 
 ## Included Skills
 
 - `compute-station`: generic local Ollama/GPU station workflow and harness discipline.
 - `relaystation`: generic agent-to-agent relay setup and message hygiene.
 - `tui-builder`: terminal UI design, critique, and implementation guidance.
-
-Private environment skills such as `homelab-context` are intentionally excluded.
 
 ## Install
 
